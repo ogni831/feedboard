@@ -1,4 +1,5 @@
 import { LitElement, html, css } from 'lit'
+import { withBase } from '@/lib/base'
 import { customElement, property, state } from 'lit/decorators.js'
 
 interface AuthUser {
@@ -297,7 +298,7 @@ export class FeedboardHeader extends LitElement {
 
   private async logout() {
     await fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' })
-    window.location.href = '/login'
+    window.location.href = withBase('/login')
   }
 
   private openPasswordModal() {
@@ -392,7 +393,7 @@ export class FeedboardHeader extends LitElement {
     return html`
       <header class="header">
         <div class="left">
-          <a href="/" class="logo">
+          <a href="${withBase('/')}" class="logo">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <rect x="2" y="2" width="9" height="9" rx="1.5" fill="currentColor" opacity="0.15"/>
               <rect x="13" y="2" width="9" height="9" rx="1.5"/>
@@ -405,10 +406,10 @@ export class FeedboardHeader extends LitElement {
 
           ${!this.hideNav ? html`
             <nav>
-              <a href="/" class=${this.page === 'app' ? 'active' : ''}>Multiview</a>
-              <a href="/annotate" class=${this.page === 'annotate' ? 'active' : ''}>Annotate</a>
+              <a href="${withBase('/')}" class=${this.page === 'app' ? 'active' : ''}>Multiview</a>
+              <a href="${withBase('/annotate')}" class=${this.page === 'annotate' ? 'active' : ''}>Annotate</a>
               ${this.user?.role === 'admin' ? html`
-                <a href="/admin" class=${this.page === 'admin' ? 'active' : ''}>Admin</a>
+                <a href="${withBase('/admin')}" class=${this.page === 'admin' ? 'active' : ''}>Admin</a>
               ` : ''}
             </nav>
           ` : ''}

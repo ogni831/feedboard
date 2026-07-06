@@ -1,4 +1,5 @@
 import { LitElement, html, css } from 'lit'
+import { withBase } from '@/lib/base'
 import { customElement, state } from 'lit/decorators.js'
 import { checkAuth, isAdmin } from '../lib/auth'
 import '../elements/feedboard-header'
@@ -307,11 +308,11 @@ export class RouteAdmin extends LitElement {
     // Check auth
     const user = await checkAuth()
     if (!user) {
-      window.location.href = '/login?redirect=/admin'
+      window.location.href = withBase('/login?redirect=/admin')
       return
     }
     if (user.role !== 'admin') {
-      window.location.href = '/'
+      window.location.href = withBase('/')
       return
     }
 

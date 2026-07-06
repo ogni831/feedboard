@@ -1,4 +1,5 @@
 import { LitElement, html, css } from 'lit'
+import { withBase } from '@/lib/base'
 import { customElement, property, query, state } from 'lit/decorators.js'
 import { checkAuth, canPublish } from '../lib/auth'
 import { isAuthEnabled } from '../lib/config'
@@ -51,12 +52,12 @@ export class RouteCapture extends LitElement {
     if (isAuthEnabled()) {
       const user = await checkAuth()
       if (!user) {
-        window.location.href = '/login?redirect=/capture'
+        window.location.href = withBase('/login?redirect=/capture')
         return
       }
       if (!canPublish()) {
         // Viewer role can't publish
-        window.location.href = '/'
+        window.location.href = withBase('/')
         return
       }
     }

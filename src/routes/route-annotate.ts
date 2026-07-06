@@ -1,4 +1,5 @@
 import { LitElement, html, css } from 'lit'
+import { withBase } from '@/lib/base'
 import { customElement, state, query } from 'lit/decorators.js'
 import { checkAuth, canPublish } from '../lib/auth'
 import { isAuthEnabled } from '../lib/config'
@@ -241,11 +242,11 @@ export class RouteAnnotate extends LitElement {
     if (isAuthEnabled()) {
       const user = await checkAuth()
       if (!user) {
-        window.location.href = '/login?redirect=/annotate'
+        window.location.href = withBase('/login?redirect=/annotate')
         return
       }
       if (!canPublish()) {
-        window.location.href = '/'
+        window.location.href = withBase('/')
         return
       }
     }

@@ -50,36 +50,42 @@ export class FeedboardSpa extends LitElement {
   @state() private configLoaded = false
   @state() private authChecked = false
 
+  // Sub-path deploy (fire-monitoring): @lit-labs/router матчить window.location.
+  // pathname проти цих patterns. Під /Feedboard/ pathname містить префікс, тож
+  // префіксуємо patterns vite-base'ом (import.meta.env.BASE_URL = '/Feedboard/').
+  // Root-serving: BASE_URL='/' → B='' → patterns без змін.
+  private static readonly B = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+
   private router = new Router(this, [
     {
-      path: '/',
+      path: `${FeedboardSpa.B}/`,
       render: () => html`<route-home></route-home>`,
     },
     {
-      path: '/admin',
+      path: `${FeedboardSpa.B}/admin`,
       render: () => html`<route-admin></route-admin>`,
     },
     {
-      path: '/login',
+      path: `${FeedboardSpa.B}/login`,
       render: () => html`<route-login></route-login>`,
     },
     {
-      path: '/player',
+      path: `${FeedboardSpa.B}/player`,
       render: () => {
         const params = new URLSearchParams(window.location.search)
         return html`<route-player .src=${params.get('src') || ''}></route-player>`
       },
     },
     {
-      path: '/player/:src',
+      path: `${FeedboardSpa.B}/player/:src`,
       render: ({ src }) => html`<route-player .src=${src || ''}></route-player>`,
     },
     {
-      path: '/capture',
+      path: `${FeedboardSpa.B}/capture`,
       render: () => html`<route-capture></route-capture>`,
     },
     {
-      path: '/annotate',
+      path: `${FeedboardSpa.B}/annotate`,
       render: () => html`<route-annotate></route-annotate>`,
     },
   ])

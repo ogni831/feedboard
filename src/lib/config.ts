@@ -255,7 +255,7 @@ export async function logout(): Promise<void> {
     credentials: 'same-origin',
   })
   cachedStreamToken = null
-  window.location.href = '/login'
+  window.location.href = withBase('/login')
 }
 
 // Stream token cache
