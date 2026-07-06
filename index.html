@@ -6,6 +6,10 @@
     <title>Feedboard</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/base.css">
+    <!-- Sub-path shim (fire-monitoring): патчить fetch/XHR/WS під префікс
+         (/Feedboard/). Класичний (не module) і ПЕРШИМ — виконується до app.ts.
+         No-op при root-serving. vite base перепише шлях на ${base}base-shim.js. -->
+    <script src="/base-shim.js"></script>
     <script type="module" src="/src/app.ts"></script>
     <style>
       * {

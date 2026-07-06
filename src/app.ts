@@ -106,7 +106,11 @@ export class FeedboardSpa extends LitElement {
 
     // Auth redirect logic
     if (isAuthEnabled() && this.authChecked) {
-      const currentPath = window.location.pathname
+      // Sub-path deploy (fire-monitoring): під /Feedboard/ window.location.pathname
+      // містить префікс. Знімаємо його для порівнянь маршрутів і повертаємо у
+      // pushState. __FEEDBOARD_BASE__ ставить base-shim (порожньо при root-serving).
+      const base = (window as unknown as { __FEEDBOARD_BASE__?: string }).__FEEDBOARD_BASE__ || ''
+      const currentPath = window.location.pathname.slice(base.length) || '/'
       const isLoginPage = currentPath === '/login'
 
       // Redirect to login if not authenticated and not already on login page
@@ -114,7 +118,7 @@ export class FeedboardSpa extends LitElement {
         // Check if this is a protected route (not public pages)
         const publicPaths = ['/login']
         if (!publicPaths.includes(currentPath)) {
-          const redirectUrl = `/login?redirect=${encodeURIComponent(currentPath + window.location.search)}`
+          const redirectUrl = `${base}/login?redirect=${encodeURIComponent(currentPath + window.location.search)}`
           window.history.pushState({}, '', redirectUrl)
           return html`<route-login></route-login>`
         }

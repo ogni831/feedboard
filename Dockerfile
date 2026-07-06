@@ -4,6 +4,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+# Sub-path deploy (fire-monitoring): VITE_BASE=/Feedboard/ → vite.config base,
+# усі asset-URL отримують префікс. Дефолт '/' — root-serving без змін.
+ARG VITE_BASE=/
+ENV VITE_BASE=${VITE_BASE}
 RUN npm run build
 
 # Production stage - serve static files with Caddy

@@ -6,6 +6,10 @@ export default defineConfig(({ mode }) => {
   const isLibrary = mode === 'library'
 
   return {
+    // Sub-path deploy: коли reverse-проксюється під префіксом (напр. /Feedboard/),
+    // передається VITE_BASE=/Feedboard/ на build (Dockerfile ARG). Дефолт '/' —
+    // root-serving (SSH-тунель :8095 / standalone) не змінюється.
+    base: process.env.VITE_BASE || '/',
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
