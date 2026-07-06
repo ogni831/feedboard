@@ -127,7 +127,7 @@ export function canPublish(): boolean {
 /**
  * Logout the current user and redirect to login.
  */
-export async function logout(redirectTo = '/login'): Promise<void> {
+export async function logout(redirectTo?: string): Promise<void> {
   try {
     await fetch('/auth/logout', {
       method: 'POST',
@@ -141,5 +141,7 @@ export async function logout(redirectTo = '/login'): Promise<void> {
   authPromise = null
   authChecked = false
 
-  window.location.href = redirectTo
+  // Sub-path deploy: дефолт /login → base-aware (інакше logout веде на корінь сайту).
+  const base = (window as unknown as { __FEEDBOARD_BASE__?: string }).__FEEDBOARD_BASE__ || ''
+  window.location.href = redirectTo ?? base + '/login'
 }

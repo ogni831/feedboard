@@ -117,8 +117,15 @@ export class RouteLogin extends LitElement {
   @state() private loading = false
 
   private get redirect(): string {
-    const params = new URLSearchParams(window.location.search)
-    return params.get('redirect') || '/'
+    // Sub-path deploy (fire-monitoring): base-URL-редірект. `redirect` param
+    // зберігає base-relative шлях; після логіну префіксуємо його base'ом, інакше
+    // window.location.href='/' веде на КОРІНЬ САЙТУ (головний застосунок), а не
+    // у /Feedboard/. __FEEDBOARD_BASE__ ставить base-shim (порожньо при root).
+    const base = (window as unknown as { __FEEDBOARD_BASE__?: string }).__FEEDBOARD_BASE__ || ''
+    const target = new URLSearchParams(window.location.search).get('redirect') || '/'
+    // Абсолютні (http…) лишаємо; root-абсолютні без base → префіксуємо.
+    if (/^https?:\/\//i.test(target)) return target
+    return target.indexOf(base + '/') === 0 ? target : base + target
   }
 
   async connectedCallback() {
